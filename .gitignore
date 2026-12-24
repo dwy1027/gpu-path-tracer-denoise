@@ -8,7 +8,7 @@ out/
 *.so
 *.dylib
 *.exe
-*.obj
+*.o.obj
 *.ptx
 *.cubin
 *.fatbin
@@ -55,5 +55,9 @@ Thumbs.db
 
 # Logs
 *.log
+!results/**/*.log
 wandb/
 runs/
+
+# Keep committed test meshes
+!scenes/**/*.obj

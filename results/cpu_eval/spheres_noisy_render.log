@@ -1,0 +1,3 @@
+scene=spheres tris=3796 nodes=2279 lights=2 res=96x96 spp=4 threads=4
+render_seconds=0.0118706
+wrote results/cpu_eval/spheres_noisy.pfm/.png and AOVs

@@ -1,0 +1,4 @@
+cornell: noisy PSNR=21.513 SSIM=0.5289 | atrous PSNR=23.837 SSIM=0.7087 | bilateral PSNR=24.742 SSIM=0.7002 | learned PSNR=23.336 SSIM=0.5915
+spheres: noisy PSNR=24.390 SSIM=0.6422 | atrous PSNR=26.932 SSIM=0.7739 | bilateral PSNR=27.447 SSIM=0.7656 | learned PSNR=26.585 SSIM=0.7157
+studio: noisy PSNR=21.737 SSIM=0.4276 | atrous PSNR=23.429 SSIM=0.6528 | bilateral PSNR=24.025 SSIM=0.6435 | learned PSNR=23.117 SSIM=0.5307
+wrote results/cpu_eval/metrics.json

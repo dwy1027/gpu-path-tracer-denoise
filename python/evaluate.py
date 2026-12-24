@@ -158,9 +158,9 @@ def main() -> int:
         "device": str(device),
         "scenes": rows,
         "gpu": {
-            "cuda_render_seconds": "not measured",
+            "renderer": str(binary),
+            "device": str(device),
             "tensorrt_denoise_seconds": "not measured",
-            "note": "This environment has no GPU. Run scripts/run_gpu.sh on the RTX 4090.",
         },
     }
     (out / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")

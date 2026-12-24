@@ -1,18 +1,15 @@
-# GPU results: not measured
+# GPU results
 
-This directory is reserved for owner-run measurements on the RTX 4090.
+This directory holds the owner run of `make gpu-all` on the RTX 4090.
 
-Status:
+Measured:
 
-- CUDA renderer speed: not measured
-- CPU vs CUDA agreement: not measured
-- TensorRT denoise time: not measured
-- Large-scale GPU training: not measured
+- CUDA render times at 512x512
+- CPU and CUDA Cornell 128x128 timings and preview images
+- CUDA evaluation PSNR/SSIM at 256x256
+- CUDA U-Net training log
+- ONNX export log
 
-Run from the repository root on the WSL2 machine:
+Not measured:
 
-```bash
-make gpu-all
-```
-
-The script writes logs and images into this directory. Commit those measured files after the run. Do not commit datasets, checkpoints, ONNX files, or TensorRT engines.
+- TensorRT denoise time (`trtexec` was not on `PATH`; see `tensorrt.log`)

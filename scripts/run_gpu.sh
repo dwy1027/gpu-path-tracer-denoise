@@ -46,7 +46,8 @@ echo "== optional larger training set on GPU host CPU renderer =="
   --out data/dataset_gpu \
   --width 128 --height 128 \
   --low-spp 4 --high-spp 128 \
-  --views-per-scene 3 \
+  --views-per-scene 8 \
+  --noise-seeds 2 \
   | tee results/gpu/dataset.log
 
 DEVICE=cpu

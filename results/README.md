@@ -19,10 +19,10 @@ Primary files:
 
 ## GPU measurements
 
-CUDA render time, TensorRT denoise time, and 4090 training numbers are **not measured** here. Run:
+Produced by the owner with `make gpu-all` on an RTX 4090. See `gpu/env.log`, `gpu/*.log`, and `gpu/eval/metrics.json`.
 
-```bash
-make gpu-all
-```
-
-on the WSL2 + RTX 4090 machine described in `docs/WSL2.md`, then commit the logs and images under `results/gpu/`.
+- CUDA 512x512 timings: `gpu/cornell_16spp.log`, `gpu/cornell_64spp.log`, `gpu/cornell_256spp.log`, and the matching spheres/studio logs
+- CPU vs CUDA Cornell 128x128 32 spp: `gpu/cornell_cpu.log`, `gpu/cornell_cuda.log`
+- Denoising metrics at 256x256: `gpu/eval/metrics.json`, `gpu/evaluate.log`
+- CUDA training: `gpu/train.log`
+- TensorRT: `gpu/tensorrt.log` records that `trtexec` was not found, so TensorRT denoise time is **not measured**

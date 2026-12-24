@@ -2,7 +2,7 @@
 
 A physically based Monte Carlo path tracer with a CPU reference implementation, a CUDA backend that shares the same math, and two denoisers: a classical A-trous / joint-bilateral baseline and a small U-Net trained on low-spp vs high-spp pairs produced by this renderer.
 
-The CPU path, unit tests, dataset generation, training, and PSNR/SSIM evaluation run without a GPU. CUDA rendering, large-scale training, and TensorRT inference are written for an RTX 4090 and stay **not measured** until those scripts are run on that machine.
+The CPU path, unit tests, dataset generation, training, and PSNR/SSIM evaluation run without a GPU. CUDA rendering and GPU training were measured on the owner RTX 4090. TensorRT inference stays **not measured** because `trtexec` was not available during that run.
 
 ## Motivation
 
@@ -147,23 +147,66 @@ Comparison figures:
 
 ### GPU measurements
 
-| Quantity | Status |
-| --- | --- |
-| CUDA render time on RTX 4090 | not measured |
-| CPU vs CUDA image agreement | not measured |
-| CUDA / TensorRT denoise time | not measured |
-| Large-resolution training on the 4090 | not measured |
+These numbers come from the owner run of `make gpu-all` on an RTX 4090. Raw logs are under `results/gpu/`. `results/gpu/env.log` records `NVIDIA GeForce RTX 4090`, CUDA UMD 13.3, and `nvcc` 13.2.
 
-Run `make gpu-all` on the owner machine and commit the files under `results/gpu/`.
+CUDA render time at 512x512:
+
+| Scene | 16 spp (s) | 64 spp (s) | 256 spp (s) |
+| --- | --- | --- | --- |
+| cornell | 0.0778811 | 0.149074 | 0.341158 |
+| spheres | 0.087415 | 0.12362 | 0.246515 |
+| studio | 0.10654 | 0.104247 | 0.260484 |
+
+Cornell 128x128, 32 spp: CPU `0.0472439` s (`results/gpu/cornell_cpu.log`), CUDA `0.0736464` s (`results/gpu/cornell_cuda.log`). At this resolution the CUDA launch overhead dominates, so the CPU path is faster.
+
+A pixel comparison of the committed 8-bit previews `results/gpu/cornell_cpu.png` and `results/gpu/cornell_cuda.png` gives MAE `8.204` and PSNR `23.835` dB. Each preview uses its own auto exposure, and the HDR PFM files were not committed, so this is a preview-image comparison rather than a linear radiance match.
+
+GPU evaluation: 256x256, 4 spp noisy vs 256 spp reference, CUDA renderer, U-Net on CUDA. Raw values: `results/gpu/eval/metrics.json`.
+
+| Scene | Noisy PSNR / SSIM | A-trous | Bilateral | U-Net |
+| --- | --- | --- | --- | --- |
+| cornell | 21.783 / 0.4262 | 24.860 / 0.7198 | 25.930 / 0.6754 | 21.910 / 0.4121 |
+| spheres | 24.359 / 0.5834 | 27.438 / 0.7896 | 28.009 / 0.7673 | 24.408 / 0.5786 |
+| studio | 21.877 / 0.3572 | 24.100 / 0.6912 | 24.671 / 0.6646 | 22.083 / 0.3567 |
+
+CUDA render time for those evaluation frames:
+
+| Scene | 4 spp (s) | 256 spp (s) |
+| --- | --- | --- |
+| cornell | 0.0484887 | 0.166414 |
+| spheres | 0.0446562 | 0.204864 |
+| studio | 0.0856802 | 0.238129 |
+
+Denoise time on the 4090 host (seconds):
+
+| Scene | A-trous | Bilateral | U-Net |
+| --- | --- | --- | --- |
+| cornell | 27.711 | 2.223 | 1.435 |
+| spheres | 29.041 | 2.261 | 0.003 |
+| studio | 28.455 | 2.277 | 0.004 |
+
+The first U-Net call includes CUDA/PyTorch warmup; later calls are a few milliseconds.
+
+GPU training: 12 train pairs and 6 validation pairs at 128x128, 4 spp vs 128 spp, 40 epochs on CUDA, 26.387 s (`results/gpu/train.log`). ONNX export succeeded. TensorRT engine build was skipped because `trtexec` was not on `PATH` (`results/gpu/tensorrt.log`), so TensorRT denoise time is **not measured**.
+
+GPU figures:
+
+- `results/gpu/cornell_256spp.png`
+- `results/gpu/spheres_256spp.png`
+- `results/gpu/studio_256spp.png`
+- `results/gpu/eval/cornell_compare.png`
+- `results/gpu/eval/psnr_bars.png`
+- `results/gpu/eval/ssim_bars.png`
 
 ## Limitations
 
 - The learned model in `results/cpu_eval/` was trained on a small CPU dataset. It improves PSNR over the noisy input, and the classical filters still score higher on these 4 spp frames.
+- The owner GPU training run used 12 training pairs. On the 256x256 CUDA evaluation, that U-Net stayed close to the noisy input, while A-trous and bilateral improved PSNR and SSIM.
 - The A-trous implementation is a single-frame Python filter, not a temporal SVGF history buffer.
 - Dielectric materials use a smooth refraction path when roughness is near zero; rough transmission is not a full Walter BSDF.
 - glTF loading covers triangle POSITION / NORMAL / index accessors. Animation, skins, and full PBR texture graphs are out of scope.
 - A radiance clamp at luminance 50 is applied equally on CPU and CUDA to limit fireflies at low spp.
-- CUDA and TensorRT timings are not measured in the CPU-only environment.
+- TensorRT denoise time is not measured because `trtexec` was not available on the owner machine during `make gpu-all`.
 
 ## Tech Stack
 

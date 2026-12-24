@@ -1,0 +1,124 @@
+{
+  "command": "python/evaluate.py",
+  "binary": "build-cuda/pt_cuda",
+  "width": 256,
+  "height": 256,
+  "low_spp": 4,
+  "high_spp": 256,
+  "device": "cuda",
+  "scenes": [
+    {
+      "scene": "cornell",
+      "width": 256,
+      "height": 256,
+      "low_spp": 4,
+      "high_spp": 256,
+      "render_seconds_noisy": 0.0484887,
+      "render_seconds_ref": 0.166414,
+      "denoise_seconds_atrous": 27.711365348999834,
+      "denoise_seconds_bilateral": 2.223322249000148,
+      "denoise_seconds_learned": 1.4347342409998873,
+      "noisy": {
+        "psnr": 21.782536132768247,
+        "ssim": 0.4262272742815822,
+        "exposure": 3.712916898301424,
+        "psnr_linear": 38.306778997358734
+      },
+      "atrous": {
+        "psnr": 24.860386193500894,
+        "ssim": 0.7198109066045681,
+        "exposure": 3.712916898301424,
+        "psnr_linear": 39.87812588804074
+      },
+      "bilateral": {
+        "psnr": 25.92998745050233,
+        "ssim": 0.6753814893097131,
+        "exposure": 3.712916898301424,
+        "psnr_linear": 38.61808750097921
+      },
+      "learned": {
+        "psnr": 21.909521042053473,
+        "ssim": 0.41211159588983853,
+        "exposure": 3.712916898301424,
+        "psnr_linear": 38.18307946428718
+      }
+    },
+    {
+      "scene": "spheres",
+      "width": 256,
+      "height": 256,
+      "low_spp": 4,
+      "high_spp": 256,
+      "render_seconds_noisy": 0.0446562,
+      "render_seconds_ref": 0.204864,
+      "denoise_seconds_atrous": 29.040771742999823,
+      "denoise_seconds_bilateral": 2.2606255309999597,
+      "denoise_seconds_learned": 0.0030391089999284304,
+      "noisy": {
+        "psnr": 24.35885361246495,
+        "ssim": 0.5833790222934462,
+        "exposure": 2.5601395909444933,
+        "psnr_linear": 37.50428005363346
+      },
+      "atrous": {
+        "psnr": 27.437596442244274,
+        "ssim": 0.7895709173298918,
+        "exposure": 2.5601395909444933,
+        "psnr_linear": 39.85795972080871
+      },
+      "bilateral": {
+        "psnr": 28.00936162101262,
+        "ssim": 0.767255315955058,
+        "exposure": 2.5601395909444933,
+        "psnr_linear": 38.04186459223165
+      },
+      "learned": {
+        "psnr": 24.408110028478298,
+        "ssim": 0.578589688157897,
+        "exposure": 2.5601395909444933,
+        "psnr_linear": 37.46666183763525
+      }
+    },
+    {
+      "scene": "studio",
+      "width": 256,
+      "height": 256,
+      "low_spp": 4,
+      "high_spp": 256,
+      "render_seconds_noisy": 0.0856802,
+      "render_seconds_ref": 0.238129,
+      "denoise_seconds_atrous": 28.455114790999914,
+      "denoise_seconds_bilateral": 2.2765229709998493,
+      "denoise_seconds_learned": 0.00371790899998814,
+      "noisy": {
+        "psnr": 21.876978161130964,
+        "ssim": 0.3571788775580096,
+        "exposure": 5.302158127869582,
+        "psnr_linear": 38.32298697241002
+      },
+      "atrous": {
+        "psnr": 24.10037251520944,
+        "ssim": 0.691243194761127,
+        "exposure": 5.302158127869582,
+        "psnr_linear": 39.98193866601503
+      },
+      "bilateral": {
+        "psnr": 24.670709160635212,
+        "ssim": 0.6646199594071209,
+        "exposure": 5.302158127869582,
+        "psnr_linear": 38.50884272872223
+      },
+      "learned": {
+        "psnr": 22.08292823796217,
+        "ssim": 0.3566755862195226,
+        "exposure": 5.302158127869582,
+        "psnr_linear": 38.29656643993169
+      }
+    }
+  ],
+  "gpu": {
+    "cuda_render_seconds": "not measured",
+    "tensorrt_denoise_seconds": "not measured",
+    "note": "This environment has no GPU. Run scripts/run_gpu.sh on the RTX 4090."
+  }
+}

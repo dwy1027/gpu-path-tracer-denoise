@@ -1,0 +1,82 @@
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.141659
+wrote data/dataset_gpu/cornell_0_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0151613
+wrote data/dataset_gpu/cornell_0_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0170247
+wrote data/dataset_gpu/cornell_0_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.15568
+wrote data/dataset_gpu/cornell_1_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0130879
+wrote data/dataset_gpu/cornell_1_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0162763
+wrote data/dataset_gpu/cornell_1_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.173046
+wrote data/dataset_gpu/cornell_2_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0149407
+wrote data/dataset_gpu/cornell_2_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0120158
+wrote data/dataset_gpu/cornell_2_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.144531
+wrote data/dataset_gpu/spheres_0_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0123164
+wrote data/dataset_gpu/spheres_0_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0107353
+wrote data/dataset_gpu/spheres_0_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.13538
+wrote data/dataset_gpu/spheres_1_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0126575
+wrote data/dataset_gpu/spheres_1_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0136094
+wrote data/dataset_gpu/spheres_1_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.145042
+wrote data/dataset_gpu/spheres_2_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0123355
+wrote data/dataset_gpu/spheres_2_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0129062
+wrote data/dataset_gpu/spheres_2_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.121155
+wrote data/dataset_gpu/studio_0_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0116891
+wrote data/dataset_gpu/studio_0_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0151812
+wrote data/dataset_gpu/studio_0_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.117701
+wrote data/dataset_gpu/studio_1_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.00972314
+wrote data/dataset_gpu/studio_1_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.00798789
+wrote data/dataset_gpu/studio_1_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=128 threads=32
+render_seconds=0.114328
+wrote data/dataset_gpu/studio_2_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.00943154
+wrote data/dataset_gpu/studio_2_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=128x128 spp=4 threads=32
+render_seconds=0.0103496
+wrote data/dataset_gpu/studio_2_n1_noisy.pfm/.png and AOVs
+wrote 18 pairs to data/dataset_gpu

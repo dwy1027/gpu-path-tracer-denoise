@@ -1,0 +1,59 @@
+# Build
+build/
+build-*/
+cmake-build-*/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.obj
+*.ptx
+*.cubin
+*.fatbin
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.python-version
+
+# Data and weights (generated locally; do not commit)
+data/
+datasets/
+checkpoints/
+weights/
+*.onnx
+*.engine
+*.plan
+*.pt
+*.pth
+*.ckpt
+
+# Renders and caches
+*.exr
+*.hdr
+*.pfm
+!results/**/*.png
+!results/**/*.json
+!results/**/*.log
+!results/**/*.md
+renders/
+output/
+.cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+wandb/
+runs/

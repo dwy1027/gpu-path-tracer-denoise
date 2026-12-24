@@ -1,1 +1,198 @@
-# gpu-path-tracer-denoise
+# GPU path tracer with learned denoising
+
+A physically based Monte Carlo path tracer with a CPU reference implementation, a CUDA backend that shares the same math, and two denoisers: a classical A-trous / joint-bilateral baseline and a small U-Net trained on low-spp vs high-spp pairs produced by this renderer.
+
+The CPU path, unit tests, dataset generation, training, and PSNR/SSIM evaluation run without a GPU. CUDA rendering, large-scale training, and TensorRT inference are written for an RTX 4090 and stay **not measured** until those scripts are run on that machine.
+
+## Motivation
+
+Low sample counts make path-traced images noisy. A useful denoiser needs the renderer to emit auxiliary buffers (albedo, normal, depth) and a reference image at high sample count. This repository keeps the integrator, materials, and acceleration structure in one place so the CPU reference and the CUDA kernel implement the same estimator, then uses those renders to compare a hand-written filter against a learned model.
+
+## Architecture
+
+```
+                 +------------------+
+   scene/mesh -->|  SAH BVH build   |
+                 +--------+---------+
+                          |
+          +---------------+----------------+
+          |                                |
+          v                                v
+   CPU path tracer                  CUDA megakernel
+   (OpenMP, same headers)           (sm_89 default)
+          |                                |
+          +---------------+----------------+
+                          |
+                          v
+              beauty + albedo/normal/depth AOVs
+                          |
+            +-------------+--------------+
+            |                            |
+            v                            v
+     A-trous / bilateral           U-Net (PyTorch)
+            |                            |
+            +-------------+--------------+
+                          |
+                          v
+                 PSNR / SSIM vs high-spp
+```
+
+Shared headers (`include/pt/*.h`) contain the vector math, PCG RNG, BVH traversal, Disney/GGX/Lambert/dielectric BSDFs, environment lighting, MIS, Russian roulette, and the path integrator. The CUDA kernel includes those headers and evaluates the same `trace_path` function.
+
+## Repository layout
+
+```
+include/pt/          shared CPU/CUDA headers
+src/cpu/             BVH build, OBJ/glTF loaders, CPU renderer
+src/cuda/            CUDA renderer and host launch
+python/              dataset, training, inference, metrics, ONNX export
+scripts/             CPU evaluation, GPU run, CUDA arch detection
+tests/               C++ and Python unit tests
+scenes/              built-in scene notes and tiny test meshes
+results/             measured CPU outputs and GPU placeholders
+docs/WSL2.md         owner instructions for the RTX 4090 machine
+```
+
+## Features
+
+- SAH BVH with binned construction and 32-byte compact nodes
+- Triangle meshes, OBJ loading, and a minimal glTF 2.0 / GLB loader
+- Lambert, GGX metal, dielectric, and a Disney-style metallic-roughness BSDF
+- Multiple importance sampling of BSDF samples and next-event estimation (area lights and environment)
+- Russian roulette, progressive accumulation, environment sky + sun
+- AOV outputs: albedo, shading normal, depth
+- Classical denoisers: joint bilateral and single-frame SVGF-style A-trous
+- Learned U-Net that consumes noisy RGB plus AOVs
+- ONNX export; TensorRT engine build is optional on the owner machine
+
+## Build, test, run
+
+CPU build (this environment and CI):
+
+```bash
+make cpu
+make test
+```
+
+Render a scene:
+
+```bash
+./build/pt_cpu --scene cornell --width 128 --height 128 --spp 32 --out output/cornell
+./build/pt_cpu --scene spheres --width 128 --height 128 --spp 32 --out output/spheres
+./build/pt_cpu --scene studio  --width 128 --height 128 --spp 32 --out output/studio
+```
+
+Reproduce the CPU measurements:
+
+```bash
+make cpu-eval
+```
+
+That command generates a small 64x64 training set, trains the U-Net on CPU, exports ONNX, and writes metrics under `results/cpu_eval/`.
+
+CUDA compile (needs `nvcc`; a GPU is required only to run):
+
+```bash
+make cuda
+# architecture: nvidia-smi compute capability, default sm_89
+bash scripts/detect_cuda_arch.sh
+```
+
+Owner GPU pipeline:
+
+```bash
+make gpu-all
+```
+
+See [docs/WSL2.md](docs/WSL2.md) for WSL2 + CUDA 13.2 + PyTorch 2.16 steps.
+
+## Results
+
+All numbers below were produced on a CPU-only Linux machine with `make cpu-eval` / the commands recorded in `results/cpu_eval/`. Raw values are in `results/cpu_eval/metrics.json` and `results/cpu_eval/evaluate.log`.
+
+Evaluation setup: 96x96, 4 spp noisy input, 128 spp reference. PSNR and SSIM are computed on Reinhard-tonemapped images with exposure taken from the reference.
+
+| Scene | Noisy PSNR / SSIM | A-trous PSNR / SSIM | Bilateral PSNR / SSIM | U-Net PSNR / SSIM |
+| --- | --- | --- | --- | --- |
+| cornell | 21.513 / 0.5289 | 23.837 / 0.7087 | 24.742 / 0.7002 | 23.336 / 0.5915 |
+| spheres | 24.390 / 0.6422 | 26.932 / 0.7739 | 27.447 / 0.7656 | 26.585 / 0.7157 |
+| studio | 21.737 / 0.4276 | 23.429 / 0.6528 | 24.025 / 0.6435 | 23.117 / 0.5307 |
+
+CPU render time for the same 96x96 frames:
+
+| Scene | 4 spp (s) | 128 spp (s) |
+| --- | --- | --- |
+| cornell | 0.021160 | 0.481923 |
+| spheres | 0.011871 | 0.314163 |
+| studio | 0.013804 | 0.374938 |
+
+Denoise time on the same CPU (seconds):
+
+| Scene | A-trous | Bilateral | U-Net |
+| --- | --- | --- | --- |
+| cornell | 5.863 | 0.521 | 0.020 |
+| spheres | 5.881 | 0.521 | 0.010 |
+| studio | 5.978 | 0.523 | 0.009 |
+
+Training: 42 train pairs and 6 validation pairs at 64x64, 4 spp vs 64 spp, 80 epochs on CPU, 28.520 s. Command log: `results/cpu_eval/train.log`.
+
+Comparison figures:
+
+- `results/cpu_eval/cornell_compare.png`
+- `results/cpu_eval/spheres_compare.png`
+- `results/cpu_eval/studio_compare.png`
+- `results/cpu_eval/psnr_bars.png`
+- `results/cpu_eval/ssim_bars.png`
+- `results/cpu_eval/train_curve.png`
+
+### GPU measurements
+
+| Quantity | Status |
+| --- | --- |
+| CUDA render time on RTX 4090 | not measured |
+| CPU vs CUDA image agreement | not measured |
+| CUDA / TensorRT denoise time | not measured |
+| Large-resolution training on the 4090 | not measured |
+
+Run `make gpu-all` on the owner machine and commit the files under `results/gpu/`.
+
+## Limitations
+
+- The learned model in `results/cpu_eval/` was trained on a small CPU dataset. It improves PSNR over the noisy input, and the classical filters still score higher on these 4 spp frames.
+- The A-trous implementation is a single-frame Python filter, not a temporal SVGF history buffer.
+- Dielectric materials use a smooth refraction path when roughness is near zero; rough transmission is not a full Walter BSDF.
+- glTF loading covers triangle POSITION / NORMAL / index accessors. Animation, skins, and full PBR texture graphs are out of scope.
+- A radiance clamp at luminance 50 is applied equally on CPU and CUDA to limit fireflies at low spp.
+- CUDA and TensorRT timings are not measured in the CPU-only environment.
+
+## Tech Stack
+
+- C++17, OpenMP
+- CUDA (optional; default architecture `sm_89`)
+- Python 3.12, PyTorch, NumPy, SciPy, Pillow, Matplotlib
+- ONNX / ONNX Runtime; TensorRT optional
+- CMake, Make, GitHub Actions
+- stb_image_write for PNG output
+
+## References
+
+- Matt Pharr, Wenzel Jakob, and Greg Humphreys. *Physically Based Rendering: From Theory to Implementation*, 4th edition. MIT Press, 2023. https://pbr-book.org/
+- Eric Veach. *Robust Monte Carlo Methods for Light Transport Simulation*. PhD thesis, Stanford University, 1997. https://graphics.stanford.edu/papers/veach_thesis/
+- Christoph Schied, Anton Kaplanyan, Chris Wyman, Anjul Patney, Chakravarty R. Alla Chaitanya, John Burgess, Shiqiu Liu, Carsten Dachsbacher, Aaron Lefohn, and Marco Salvi. Spatiotemporal Variance-Guided Filtering: Real-Time Reconstruction for Path Traced Global Illumination. *High Performance Graphics*, 2017. https://research.nvidia.com/publication/2017-07_spatiotemporal-variance-guided-filtering-real-time-reconstruction-path-traced
+- Steve Bako, Thijs Vogels, Brian McWilliams, Mark Meyer, Jan Novák, Alex Harvill, Pradeep Sen, Tony DeRose, and Fabrice Rousselle. Kernel-Predicting Convolutional Networks for Denoising Monte Carlo Renderings. *ACM Transactions on Graphics*, 36(4), 2017. https://doi.org/10.1145/3072959.3073708
+- Chakravarty R. Alla Chaitanya, Anton Kaplanyan, Christoph Schied, Marco Salvi, Aaron Lefohn, Derek Nowrouzezahrai, and Timo Aila. Interactive Reconstruction of Monte Carlo Image Sequences using a Recurrent Denoising Autoencoder. *ACM Transactions on Graphics*, 36(4), 2017. https://doi.org/10.1145/3072959.3073601
+- Intel Open Image Denoise. https://www.openimagedenoise.org/
+- Morgan McGuire. Computer Graphics Archive. https://casual-effects.com/data
+- Bruce Walter, Stephen R. Marschner, Hongsong Li, and Kenneth E. Torrance. Microfacet Models for Refraction through Rough Surfaces. *Eurographics Symposium on Rendering*, 2007.
+- Brent Burley. Physically-Based Shading at Disney. *SIGGRAPH Course: Practical Physically Based Shading in Film and Game Production*, 2012.
+- Eric Heitz. Sampling the GGX Distribution of Visible Normals. *Journal of Computer Graphics Techniques*, 7(4), 2018.
+- Tomas Möller and Ben Trumbore. Fast, Minimum Storage Ray/Triangle Intersection. *Journal of Graphics Tools*, 2(1), 1997.
+- Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli. Image Quality Assessment: From Error Visibility to Structural Similarity. *IEEE Transactions on Image Processing*, 13(4), 2004.
+- Khronos Group. glTF 2.0 Specification. https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
+- NVIDIA CUDA Toolkit documentation. https://docs.nvidia.com/cuda/
+- ONNX. https://onnx.ai/
+- NVIDIA TensorRT documentation. https://docs.nvidia.com/deeplearning/tensorrt/
+
+## License
+
+MIT. Copyright (c) 2026 Wenyu Dong.

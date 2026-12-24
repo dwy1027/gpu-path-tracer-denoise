@@ -1,0 +1,8 @@
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8
+scipy>=1.11
+torch>=2.2
+onnx>=1.15
+onnxruntime>=1.17
+onnxscript>=0.1

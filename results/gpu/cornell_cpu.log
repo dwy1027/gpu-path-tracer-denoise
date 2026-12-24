@@ -1,0 +1,3 @@
+scene=cornell tris=1548 nodes=937 lights=2 res=128x128 spp=32 threads=32
+render_seconds=0.0472439
+wrote results/gpu/cornell_cpu.pfm/.png and AOVs

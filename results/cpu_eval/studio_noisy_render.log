@@ -1,0 +1,3 @@
+scene=studio tris=2354 nodes=1453 lights=2 res=96x96 spp=4 threads=4
+render_seconds=0.0138039
+wrote results/cpu_eval/studio_noisy.pfm/.png and AOVs

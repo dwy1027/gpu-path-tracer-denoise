@@ -1,0 +1,217 @@
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.117151
+wrote data/dataset/cornell_0_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.0130059
+wrote data/dataset/cornell_0_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00851968
+wrote data/dataset/cornell_0_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.120671
+wrote data/dataset/cornell_1_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00962415
+wrote data/dataset/cornell_1_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00998857
+wrote data/dataset/cornell_1_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.119934
+wrote data/dataset/cornell_2_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.0086884
+wrote data/dataset/cornell_2_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.0083643
+wrote data/dataset/cornell_2_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.133769
+wrote data/dataset/cornell_3_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.0106875
+wrote data/dataset/cornell_3_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00999417
+wrote data/dataset/cornell_3_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.116093
+wrote data/dataset/cornell_4_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00835785
+wrote data/dataset/cornell_4_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00837555
+wrote data/dataset/cornell_4_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.13162
+wrote data/dataset/cornell_5_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00941563
+wrote data/dataset/cornell_5_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00940667
+wrote data/dataset/cornell_5_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.135314
+wrote data/dataset/cornell_6_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00841772
+wrote data/dataset/cornell_6_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00839122
+wrote data/dataset/cornell_6_n1_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.116839
+wrote data/dataset/cornell_7_ref.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00833341
+wrote data/dataset/cornell_7_n0_noisy.pfm/.png and AOVs
+scene=cornell tris=1548 nodes=937 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00833667
+wrote data/dataset/cornell_7_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0720269
+wrote data/dataset/spheres_0_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00569588
+wrote data/dataset/spheres_0_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00557218
+wrote data/dataset/spheres_0_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0862589
+wrote data/dataset/spheres_1_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00596646
+wrote data/dataset/spheres_1_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00600136
+wrote data/dataset/spheres_1_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0698434
+wrote data/dataset/spheres_2_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00549065
+wrote data/dataset/spheres_2_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00556066
+wrote data/dataset/spheres_2_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0818942
+wrote data/dataset/spheres_3_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00634374
+wrote data/dataset/spheres_3_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00650469
+wrote data/dataset/spheres_3_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0677489
+wrote data/dataset/spheres_4_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00547985
+wrote data/dataset/spheres_4_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00540324
+wrote data/dataset/spheres_4_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0728788
+wrote data/dataset/spheres_5_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.005591
+wrote data/dataset/spheres_5_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00563188
+wrote data/dataset/spheres_5_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0794492
+wrote data/dataset/spheres_6_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00617136
+wrote data/dataset/spheres_6_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00625176
+wrote data/dataset/spheres_6_n1_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0664998
+wrote data/dataset/spheres_7_ref.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00531967
+wrote data/dataset/spheres_7_n0_noisy.pfm/.png and AOVs
+scene=spheres tris=3796 nodes=2279 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00525583
+wrote data/dataset/spheres_7_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0808013
+wrote data/dataset/studio_0_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00607473
+wrote data/dataset/studio_0_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00611756
+wrote data/dataset/studio_0_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0835312
+wrote data/dataset/studio_1_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00623351
+wrote data/dataset/studio_1_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00631609
+wrote data/dataset/studio_1_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0767281
+wrote data/dataset/studio_2_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00592615
+wrote data/dataset/studio_2_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00592131
+wrote data/dataset/studio_2_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0889287
+wrote data/dataset/studio_3_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00672639
+wrote data/dataset/studio_3_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00666133
+wrote data/dataset/studio_3_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0766287
+wrote data/dataset/studio_4_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00564384
+wrote data/dataset/studio_4_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00569409
+wrote data/dataset/studio_4_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0850701
+wrote data/dataset/studio_5_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00644244
+wrote data/dataset/studio_5_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00651455
+wrote data/dataset/studio_5_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0757893
+wrote data/dataset/studio_6_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00557297
+wrote data/dataset/studio_6_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00556278
+wrote data/dataset/studio_6_n1_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=64 threads=4
+render_seconds=0.0807691
+wrote data/dataset/studio_7_ref.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00609139
+wrote data/dataset/studio_7_n0_noisy.pfm/.png and AOVs
+scene=studio tris=2354 nodes=1453 lights=2 res=64x64 spp=4 threads=4
+render_seconds=0.00615036
+wrote data/dataset/studio_7_n1_noisy.pfm/.png and AOVs
+wrote 48 pairs to data/dataset

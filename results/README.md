@@ -26,3 +26,4 @@ Produced by the owner with `make gpu-all` on an RTX 4090. See `gpu/env.log`, `gp
 - Denoising metrics at 256x256: `gpu/eval/metrics.json`, `gpu/evaluate.log`
 - CUDA training: `gpu/train.log`
 - TensorRT: `gpu/tensorrt.log` records that `trtexec` was not found, so TensorRT denoise time is **not measured**
+- The updated `make gpu-all` path writes consistency, CUDA denoiser, and warmup/median timing files. Those new files are **not measured** until the owner reruns the script.

@@ -29,6 +29,9 @@ jobs:
           mkdir -p /tmp/pt_ci
           ./build/pt_cpu --scene cornell --width 32 --height 32 --spp 2 --out /tmp/pt_ci/cornell
           test -f /tmp/pt_ci/cornell.pfm
+          ./build/pt_cpu --scene random --width 16 --height 16 --spp 1 --variant-seed 3 --out /tmp/pt_ci/random
+          ./build/pt_denoise --input /tmp/pt_ci/cornell --out /tmp/pt_ci/cornell_atrous --method atrous --device cpu
+          test -f /tmp/pt_ci/cornell_atrous.pfm
 
   cuda-compile:
     runs-on: ubuntu-24.04
@@ -43,3 +46,5 @@ jobs:
           nvcc --version
           make cuda PT_CUDA_ARCH=89
           test -x build-cuda/pt_cuda
+          test -x build-cuda/pt_denoise
+          test -x build-cuda/pt_denoise_cuda

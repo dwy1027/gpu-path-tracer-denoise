@@ -26,6 +26,7 @@ set(PT_CPU_SOURCES
   src/cpu/gltf_loader.cpp
   src/cpu/image_io.cpp
   src/cpu/renderer.cpp
+  src/cpu/denoise.cpp
 )
 
 add_library(pt_cpu STATIC ${PT_CPU_SOURCES})
@@ -41,6 +42,10 @@ endif()
 add_executable(pt_cpu_bin src/cpu/main.cpp)
 set_target_properties(pt_cpu_bin PROPERTIES OUTPUT_NAME pt_cpu)
 target_link_libraries(pt_cpu_bin PRIVATE pt_cpu)
+
+add_executable(pt_denoise_bin src/cpu/denoise_main.cpp)
+set_target_properties(pt_denoise_bin PROPERTIES OUTPUT_NAME pt_denoise)
+target_link_libraries(pt_denoise_bin PRIVATE pt_cpu)
 
 add_executable(pt_tests tests/test_pt.cpp)
 target_link_libraries(pt_tests PRIVATE pt_cpu)
@@ -63,7 +68,7 @@ if(PT_BUILD_CUDA)
     message(STATUS "CUDA compiler: ${CMAKE_CUDA_COMPILER}")
     message(STATUS "CUDA arch: sm_${PT_CUDA_ARCH}")
 
-    add_library(pt_cuda STATIC src/cuda/renderer.cu ${PT_CPU_SOURCES})
+    add_library(pt_cuda STATIC src/cuda/renderer.cu src/cuda/denoise.cu ${PT_CPU_SOURCES})
     target_include_directories(pt_cuda PUBLIC ${PT_INCLUDE})
     target_compile_definitions(pt_cuda PUBLIC PT_HAS_CUDA)
     set_target_properties(pt_cuda PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
@@ -80,6 +85,11 @@ if(PT_BUILD_CUDA)
     target_compile_definitions(pt_cuda_bin PRIVATE PT_HAS_CUDA)
     target_link_libraries(pt_cuda_bin PRIVATE pt_cuda)
     target_compile_options(pt_cuda_bin PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-arch=sm_${PT_CUDA_ARCH}>)
+
+    add_executable(pt_denoise_cuda_bin src/cpu/denoise_main.cpp)
+    set_target_properties(pt_denoise_cuda_bin PROPERTIES OUTPUT_NAME pt_denoise_cuda)
+    target_compile_definitions(pt_denoise_cuda_bin PRIVATE PT_HAS_CUDA)
+    target_link_libraries(pt_denoise_cuda_bin PRIVATE pt_cuda)
   else()
     message(STATUS "CUDA compiler not found; building CPU targets only")
   endif()

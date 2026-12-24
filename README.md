@@ -104,7 +104,9 @@ Owner GPU pipeline:
 make gpu-all
 ```
 
-See [docs/WSL2.md](docs/WSL2.md) for WSL2 + CUDA 13.2 + PyTorch 2.16 steps.
+`scripts/run_gpu.sh` checks for `cmake`, `nvcc`, `nvidia-smi`, and the Python package `onnxscript` before building. The updated GPU path generates about 400 CUDA-rendered 256x256 pairs from Cornell, spheres, and a procedural random scene, holds out studio, trains with random 128x128 crops, flips, cosine learning-rate decay, and early stopping. It also runs a CPU/CUDA consistency check, CUDA A-trous/bilateral timing, and U-Net timing with warmup and a median of repeated runs.
+
+See [docs/WSL2.md](docs/WSL2.md) for WSL2 + CUDA 13.2 + PyTorch 2.16 steps, including optional TensorRT/`trtexec` setup.
 
 ## Results
 
@@ -189,6 +191,8 @@ The first U-Net call includes CUDA/PyTorch warmup; later calls are a few millise
 
 GPU training: 12 train pairs and 6 validation pairs at 128x128, 4 spp vs 128 spp, 40 epochs on CUDA, 26.387 s (`results/gpu/train.log`). ONNX export succeeded. TensorRT engine build was skipped because `trtexec` was not on `PATH` (`results/gpu/tensorrt.log`), so TensorRT denoise time is **not measured**.
 
+The numbers above are from the first owner `make gpu-all` run. The larger CUDA dataset, CUDA classical denoisers, warmup/median timing, CPU/CUDA consistency statistics, and ONNX Runtime CUDA inference are implemented, but those new measurements are **not measured** until the owner reruns `make gpu-all`.
+
 GPU figures:
 
 - `results/gpu/cornell_256spp.png`
@@ -202,6 +206,7 @@ GPU figures:
 
 - The learned model in `results/cpu_eval/` was trained on a small CPU dataset. It improves PSNR over the noisy input, and the classical filters still score higher on these 4 spp frames.
 - The owner GPU training run used 12 training pairs. On the 256x256 CUDA evaluation, that U-Net stayed close to the noisy input, while A-trous and bilateral improved PSNR and SSIM.
+- A larger CUDA training set, held-out studio evaluation, CUDA classical denoisers, and warmup/median timings are ready for the owner to rerun. Those new results are not measured yet.
 - The A-trous implementation is a single-frame Python filter, not a temporal SVGF history buffer.
 - Dielectric materials use a smooth refraction path when roughness is near zero; rough transmission is not a full Walter BSDF.
 - glTF loading covers triangle POSITION / NORMAL / index accessors. Animation, skins, and full PBR texture graphs are out of scope.

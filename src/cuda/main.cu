@@ -3,6 +3,7 @@
 
 #include <cuda_runtime.h>
 
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -10,8 +11,9 @@
 namespace {
 
 void usage() {
-    std::cerr << "pt_cuda --scene cornell|spheres|studio --width W --height H --spp N --out prefix\n"
-              << "        [--max-depth D] [--exposure E] [--no-nee] [--no-mis]\n";
+    std::cerr << "pt_cuda --scene cornell|spheres|studio|random --width W --height H --spp N --out prefix\n"
+              << "        [--max-depth D] [--exposure E] [--no-nee] [--no-mis] [--seed-offset K]\n"
+              << "        [--eye X Y Z] [--variant-seed S]\n";
 }
 
 }  // namespace
@@ -22,6 +24,9 @@ int main(int argc, char** argv) {
     int width = 128, height = 128, spp = 16, max_depth = 8, sample_offset = 0;
     float exposure = 0.f;
     bool nee = true, mis = true;
+    bool cam_override = false;
+    float eye_x = 0.f, eye_y = 0.f, eye_z = 0.f;
+    int variant_seed = 0;
 
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -38,6 +43,13 @@ int main(int argc, char** argv) {
         else if (a == "--seed-offset") sample_offset = std::stoi(next());
         else if (a == "--no-nee") nee = false;
         else if (a == "--no-mis") mis = false;
+        else if (a == "--eye") {
+            eye_x = std::stof(next());
+            eye_y = std::stof(next());
+            eye_z = std::stof(next());
+            cam_override = true;
+        }
+        else if (a == "--variant-seed") variant_seed = std::stoi(next());
         else if (a == "--help") {
             usage();
             return 0;
@@ -55,7 +67,8 @@ int main(int argc, char** argv) {
     std::cout << "cuda_device=" << prop.name << " sm=" << prop.major << prop.minor << "\n";
 
     try {
-        pt::HostScene scene = pt::make_builtin_scene(scene_name, width, height);
+        pt::HostScene scene = pt::make_builtin_scene(scene_name, width, height, variant_seed);
+        if (cam_override) pt::set_scene_camera(scene, pt::Vec3(eye_x, eye_y, eye_z), width, height);
         if (!obj_path.empty() || !gltf_path.empty()) {
             pt::MeshData mesh;
             std::string err;

@@ -1,6 +1,7 @@
 #include "pt/host_scene.h"
 
 #include <cmath>
+#include <cstdint>
 #include <stdexcept>
 
 namespace pt {
@@ -266,11 +267,97 @@ HostScene make_studio_scene(int width, int height) {
     return s;
 }
 
-HostScene make_builtin_scene(const std::string& name, int width, int height) {
-    if (name == "cornell") return make_cornell_box(width, height);
-    if (name == "spheres") return make_spheres_scene(width, height);
-    if (name == "studio") return make_studio_scene(width, height);
-    throw std::runtime_error("unknown scene: " + name);
+static float hash01(int seed, int salt) {
+    uint32_t x = (uint32_t)seed * 747796405u + (uint32_t)salt * 2891336453u;
+    x = ((x >> ((x >> 28u) + 4u)) ^ x) * 277803737u;
+    x = (x >> 22u) ^ x;
+    return (x >> 8) * (1.f / 16777216.f);
+}
+
+void apply_scene_variant(HostScene& scene, int variant_seed) {
+    if (variant_seed == 0) return;
+    for (int i = 0; i < (int)scene.materials.size(); ++i) {
+        Material& m = scene.materials[i];
+        float a = 0.75f + 0.5f * hash01(variant_seed, 10 + i);
+        float b = 0.75f + 0.5f * hash01(variant_seed, 40 + i);
+        float c = 0.75f + 0.5f * hash01(variant_seed, 70 + i);
+        if (m.type == MAT_EMISSIVE) {
+            float s = 0.6f + 0.9f * hash01(variant_seed, 100 + i);
+            m.emission = m.emission * s;
+        } else {
+            m.base_color.x = saturate(m.base_color.x * a);
+            m.base_color.y = saturate(m.base_color.y * b);
+            m.base_color.z = saturate(m.base_color.z * c);
+            if (m.type == MAT_GGX || m.type == MAT_DISNEY) {
+                m.roughness = clampf(m.roughness * (0.6f + 0.8f * hash01(variant_seed, 130 + i)), 0.02f, 1.f);
+                if (m.type == MAT_DISNEY) {
+                    m.metallic = saturate(m.metallic + (hash01(variant_seed, 160 + i) - 0.5f) * 0.4f);
+                }
+            }
+        }
+    }
+    scene.env.desc.intensity *= 0.7f + 0.7f * hash01(variant_seed, 200);
+    scene.env.desc.sun_dir = normalize(scene.env.desc.sun_dir +
+                                       Vec3(hash01(variant_seed, 201) - 0.5f, 0.f, hash01(variant_seed, 202) - 0.5f));
+    finalize_scene(scene);
+}
+
+void set_scene_camera(HostScene& scene, const Vec3& eye, int width, int height) {
+    Vec3 target(0.f, scene.name == "cornell" ? 1.f : 0.45f, 0.f);
+    float dist = length(eye - target);
+    float fov = scene.name == "cornell" ? 38.f : 40.f;
+    scene.camera = make_camera(eye, target, Vec3(0.f, 1.f, 0.f), fov, width, height, 0.f, dist);
+}
+
+HostScene make_random_scene(int width, int height, int seed) {
+    HostScene s;
+    s.name = "random";
+    s.materials.push_back(make_lambert(Vec3(0.55f, 0.55f, 0.58f)));
+    s.materials.push_back(disney(Vec3(0.7f, 0.25f, 0.2f), 0.1f, 0.4f));
+    s.materials.push_back(ggx(Vec3(0.9f, 0.85f, 0.7f), 0.12f));
+    s.materials.push_back(dielectric(1.5f, 0.0f));
+    s.materials.push_back(disney(Vec3(0.2f, 0.4f, 0.75f), 0.7f, 0.3f));
+    s.materials.push_back(emissive(Vec3(10.f, 9.f, 8.f)));
+
+    add_quad(s, Vec3(-6.f, 0.f, 6.f), Vec3(6.f, 0.f, 6.f), Vec3(6.f, 0.f, -6.f), Vec3(-6.f, 0.f, -6.f), 0);
+    int n_spheres = 3 + (int)(hash01(seed, 1) * 3.f);
+    for (int i = 0; i < n_spheres; ++i) {
+        float x = -1.6f + 3.2f * hash01(seed, 10 + i);
+        float z = -1.2f + 2.4f * hash01(seed, 20 + i);
+        float r = 0.25f + 0.35f * hash01(seed, 30 + i);
+        int mat = 1 + (i % 4);
+        add_uv_sphere(s, Vec3(x, r, z), r, mat, 14, 20);
+    }
+    float lx = 0.4f + 0.5f * hash01(seed, 50);
+    add_quad(s, Vec3(-lx, 3.0f, -lx), Vec3(lx, 3.0f, -lx), Vec3(lx, 3.0f, lx), Vec3(-lx, 3.0f, lx), 5);
+
+    s.env.desc.mode = 1;
+    s.env.desc.intensity = 0.4f + 0.6f * hash01(seed, 60);
+    s.env.desc.sun_dir = normalize(Vec3(hash01(seed, 61) - 0.5f, 0.7f, hash01(seed, 62) - 0.5f));
+    s.env.desc.sun_color = Vec3(8.f, 7.f, 6.f);
+    s.env.desc.sun_cos = 0.999f;
+    s.env.desc.pixels = nullptr;
+    s.env.desc.width = s.env.desc.height = 0;
+
+    float eye_x = -0.4f + 0.8f * hash01(seed, 70);
+    float eye_y = 1.1f + 0.4f * hash01(seed, 71);
+    float eye_z = 3.6f + 0.8f * hash01(seed, 72);
+    s.camera = make_camera(Vec3(eye_x, eye_y, eye_z), Vec3(0.f, 0.45f, 0.f), Vec3(0.f, 1.f, 0.f), 40.f, width,
+                           height, 0.f, 4.0f);
+    finalize_scene(s);
+    apply_scene_variant(s, seed == 0 ? 1 : seed);
+    return s;
+}
+
+HostScene make_builtin_scene(const std::string& name, int width, int height, int variant_seed) {
+    HostScene scene;
+    if (name == "cornell") scene = make_cornell_box(width, height);
+    else if (name == "spheres") scene = make_spheres_scene(width, height);
+    else if (name == "studio") scene = make_studio_scene(width, height);
+    else if (name == "random") return make_random_scene(width, height, variant_seed == 0 ? 1 : variant_seed);
+    else throw std::runtime_error("unknown scene: " + name);
+    apply_scene_variant(scene, variant_seed);
+    return scene;
 }
 
 }  // namespace pt

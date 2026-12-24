@@ -1,6 +1,7 @@
 #include "pt/bsdf.h"
 #include "pt/bvh.h"
 #include "pt/camera.h"
+#include "pt/denoise.h"
 #include "pt/host_scene.h"
 #include "pt/image_io.h"
 #include "pt/integrator.h"
@@ -174,6 +175,37 @@ static void test_pfm_roundtrip() {
     CHECK_NEAR(rd.data[11], 1.2f, 1e-6f);
 }
 
+static void test_random_scene_and_variant() {
+    using namespace pt;
+    HostScene a = make_builtin_scene("random", 16, 16, 11);
+    HostScene b = make_builtin_scene("random", 16, 16, 11);
+    HostScene c = make_builtin_scene("cornell", 16, 16, 5);
+    CHECK(a.triangles.size() > 10);
+    CHECK(a.triangles.size() == b.triangles.size());
+    CHECK(c.lights.size() >= 2);
+}
+
+static void test_cpu_denoise() {
+    using namespace pt;
+    Image color, albedo, normal, depth;
+    color.width = albedo.width = normal.width = depth.width = 8;
+    color.height = albedo.height = normal.height = depth.height = 8;
+    color.channels = albedo.channels = normal.channels = depth.channels = 3;
+    color.data.assign(8 * 8 * 3, 0.4f);
+    albedo.data.assign(8 * 8 * 3, 0.5f);
+    normal.data.assign(8 * 8 * 3, 0.f);
+    depth.data.assign(8 * 8 * 3, 1.f);
+    for (int i = 0; i < 64; ++i) normal.data[i * 3 + 2] = 1.f;
+    color.data[0] = 1.5f;
+    DenoiseParams p;
+    Image b = denoise_bilateral_cpu(color, albedo, normal, depth, p);
+    Image a = denoise_atrous_cpu(color, albedo, normal, depth, p);
+    CHECK(b.data.size() == color.data.size());
+    CHECK(a.data.size() == color.data.size());
+    CHECK(std::isfinite(b.data[0]));
+    CHECK(std::isfinite(a.data[0]));
+}
+
 int main() {
     test_math();
     test_rng();
@@ -183,6 +215,8 @@ int main() {
     test_trace_determinism();
     test_obj_gltf();
     test_pfm_roundtrip();
+    test_random_scene_and_variant();
+    test_cpu_denoise();
     std::cout << "checks=" << g_checks << " fails=" << g_fails << "\n";
     return g_fails ? 1 : 0;
 }

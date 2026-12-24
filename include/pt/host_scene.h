@@ -68,6 +68,9 @@ bool load_gltf(const std::string& path, MeshData& mesh, std::string& err);
 HostScene make_cornell_box(int width, int height);
 HostScene make_spheres_scene(int width, int height);
 HostScene make_studio_scene(int width, int height);
-HostScene make_builtin_scene(const std::string& name, int width, int height);
+HostScene make_random_scene(int width, int height, int seed);
+HostScene make_builtin_scene(const std::string& name, int width, int height, int variant_seed = 0);
+void apply_scene_variant(HostScene& scene, int variant_seed);
+void set_scene_camera(HostScene& scene, const Vec3& eye, int width, int height);
 
 }  // namespace pt

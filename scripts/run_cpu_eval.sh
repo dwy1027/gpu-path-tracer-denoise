@@ -18,15 +18,17 @@ echo "== dataset =="
   --out data/dataset \
   --width 64 --height 64 \
   --low-spp 4 --high-spp 64 \
-  --views-per-scene 8 \
-  --noise-seeds 2 \
+  --views-per-scene 4 \
+  --noise-seeds 1 \
   | tee results/cpu_eval/dataset.log
 
 echo "== train =="
 "$PYTHON" python/train.py \
   --data data/dataset \
   --out checkpoints/denoiser.pt \
-  --epochs 80 \
+  --epochs 20 \
+  --patience 6 \
+  --crop 0 \
   --batch 4 \
   --device cpu \
   | tee results/cpu_eval/train.log

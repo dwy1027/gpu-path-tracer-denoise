@@ -12,9 +12,10 @@ namespace {
 
 void usage() {
     std::cerr
-        << "pt_cpu --scene cornell|spheres|studio [--obj path] [--gltf path]\n"
+        << "pt_cpu --scene cornell|spheres|studio|random [--obj path] [--gltf path]\n"
         << "       --width W --height H --spp N --max-depth D --out prefix\n"
-        << "       [--threads T] [--exposure E] [--no-nee] [--no-mis] [--seed-offset K]\n";
+        << "       [--threads T] [--exposure E] [--no-nee] [--no-mis] [--seed-offset K]\n"
+        << "       [--eye X Y Z] [--variant-seed S]\n";
 }
 
 }  // namespace
@@ -35,6 +36,7 @@ int main(int argc, char** argv) {
     bool mis = true;
     bool cam_override = false;
     float eye_x = 0.f, eye_y = 0.f, eye_z = 0.f;
+    int variant_seed = 0;
 
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -64,6 +66,7 @@ int main(int argc, char** argv) {
             eye_z = std::stof(next());
             cam_override = true;
         }
+        else if (a == "--variant-seed") variant_seed = std::stoi(next());
         else if (a == "--help") {
             usage();
             return 0;
@@ -75,7 +78,7 @@ int main(int argc, char** argv) {
     }
 
     try {
-        pt::HostScene scene = pt::make_builtin_scene(scene_name, width, height);
+        pt::HostScene scene = pt::make_builtin_scene(scene_name, width, height, variant_seed);
         if (!obj_path.empty() || !gltf_path.empty()) {
             pt::MeshData mesh;
             std::string err;
@@ -90,10 +93,7 @@ int main(int argc, char** argv) {
             pt::finalize_scene(scene);
         }
         if (cam_override) {
-            pt::Vec3 target(0.f, scene.name == "cornell" ? 1.f : 0.45f, 0.f);
-            float dist = pt::length(pt::Vec3(eye_x, eye_y, eye_z) - target);
-            scene.camera = pt::make_camera(pt::Vec3(eye_x, eye_y, eye_z), target, pt::Vec3(0.f, 1.f, 0.f),
-                                           scene.name == "cornell" ? 38.f : 40.f, width, height, 0.f, dist);
+            pt::set_scene_camera(scene, pt::Vec3(eye_x, eye_y, eye_z), width, height);
         }
 
         pt::RenderParams params;
